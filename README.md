@@ -34,7 +34,7 @@ OpenCore EFI configuration for the **ASUS VivoBook A412FA** (also compatible wit
 
 ### Working
 * [x] **Graphics Acceleration:** Intel UHD Graphics 620 (Full QE/CI)
-* [x] **Wi-Fi:** Working via JoMei9019's `AirportRTW` fork with `IOSkywalkFamily` / `IO80211FamilyLegacy` / `AMFIPass` (occasional minor drops, otherwise stable for daily use)
+* [x] **Wi-Fi:** Working via JoMei9019's `AirportRTW` fork + **OpenCore Legacy Patcher (OCLP)** root patches (occasional minor drops, otherwise stable for daily use)
 * [x] **Internal Audio:** Built-in speakers work via `AppleALC` (Realtek ALC256, `layout-id = 41`)
 * [x] **Keyboard & Function Keys:** Volume and screen brightness shortcuts
 * [x] **Trackpad:** Multi-touch gestures via `VoodooI2C`
@@ -64,11 +64,15 @@ OpenCore EFI configuration for the **ASUS VivoBook A412FA** (also compatible wit
    * Disable **Secure Boot**
    * Set **SATA Mode** to **AHCI**
    * Disable **VT-d** *(or keep `DisableIoMapper` enabled in `config.plist`)*
-4. **Copy the `EFI` folder** to your USB installer or internal drive's EFI partition and boot!
+4. **Copy the `EFI` folder** to your USB installer or internal drive's EFI partition and boot into macOS.
+5. **Enable Wi-Fi with OpenCore Legacy Patcher (Required after install):**
+   * Because macOS Sonoma removed legacy Wi-Fi drivers, `AirportRTW` requires root patching to work.
+   * Download **OpenCore Legacy Patcher** (`dortania/OpenCore-Legacy-Patcher` on GitHub).
+   * Open OCLP, click **Post-Install Root Patch**, apply the **Modern Wireless** patch, and reboot. *(Note: You will need to re-run Post-Install Root Patch after every macOS system update).*
 
 ---
 
 ## 🙏 Credits
 * **Acidanthera** (`acidanthera` on GitHub) for OpenCore and essential kexts (`Lilu`, `VirtualSMC`, `WhateverGreen`, `AppleALC`, etc.).
 * **JoMei9019** (`JoMei9019-real/AirPort-RTW` on GitHub) for the `AirportRTW` Realtek Wi-Fi driver.
-* **Dortania's OpenCore Install Guide** (`dortania.github.io/OpenCore-Install-Guide`) for documentation.
+* **Dortania** (`dortania.github.io/OpenCore-Install-Guide`) for the OpenCore Install Guide and **OpenCore Legacy Patcher**.
