@@ -53,8 +53,8 @@ OpenCore EFI configuration for the **ASUS VivoBook A412FA** (also compatible wit
 1. **Download** the latest ZIP from the [Releases](../../releases) page (or clone this repository) and extract the `EFI` folder.
 2. **Generate your own SMBIOS (Required):**
    * Personal serial numbers have been removed from `config.plist`.
-   * Download [GenSMBIOS](https://github.com) and generate new serials for **`MacBookPro15,2`**.
-   * Open `EFI/OC/config.plist` using [ProperTree](https://github.com) and paste your generated values under `PlatformInfo -> Generic`:
+   * Download **GenSMBIOS** (`corpnewt/GenSMBIOS` on GitHub) and generate new serials for **`MacBookPro15,2`**.
+   * Open `EFI/OC/config.plist` using **ProperTree** (`corpnewt/ProperTree` on GitHub) and paste your generated values under `PlatformInfo -> Generic`:
      * `MLB`
      * `ROM`
      * `SystemSerialNumber`
@@ -69,6 +69,6 @@ OpenCore EFI configuration for the **ASUS VivoBook A412FA** (also compatible wit
 ---
 
 ## 🙏 Credits
-* [Acidanthera](https://github.com) for OpenCore and essential kexts (`Lilu`, `VirtualSMC`, `WhateverGreen`, `AppleALC`, etc.).
-* [JoMei9019](https://github.com) for the `AirportRTW` Realtek Wi-Fi driver.
-* [Dortania's OpenCore Install Guide](https://github.io) for documentation.
+* **Acidanthera** (`acidanthera` on GitHub) for OpenCore and essential kexts (`Lilu`, `VirtualSMC`, `WhateverGreen`, `AppleALC`, etc.).
+* **JoMei9019** (`JoMei9019-real/AirPort-RTW` on GitHub) for the `AirportRTW` Realtek Wi-Fi driver.
+* **Dortania's OpenCore Install Guide** (`dortania.github.io/OpenCore-Install-Guide`) for documentation.
